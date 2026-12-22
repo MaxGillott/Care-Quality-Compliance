@@ -2,11 +2,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X, MapPin } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
-import { services } from "@/lib/services";
-export function SiteHeader() {
+import type { Service } from "@/lib/services";
+
+export function SiteHeader({ services }: { services: Pick<Service, "title" | "slug">[] }) {
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const path = usePathname();
@@ -64,20 +65,7 @@ export function SiteHeader() {
   }, [open]);
   return (
     <>
-      <div className={`topbar ${path === "/" ? "topbar-home" : ""}`}>
-        <div className="container topbar-inner">
-          <span>
-            Professional expertise. Independent advice. Practical solutions.
-          </span>
-          <span>
-            <MapPin size={12} aria-hidden="true" /> Supporting care across
-            England
-          </span>
-        </div>
-      </div>
-      <header
-        className={`site-header ${path === "/" ? "site-header-cinema" : ""}`}
-      >
+      <header className={`site-header ${path === "/" ? "site-header-cinema" : ""}`}>
         <div className="container header-inner">
           <Brand />
           <nav className="desktop-nav" aria-label="Main navigation">
@@ -98,6 +86,9 @@ export function SiteHeader() {
             <div
               className="nav-dropdown"
               ref={dropdownRef}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) setServicesOpen(false);
+              }}
               onKeyDown={(e) => {
                 if (e.key === "Escape") {
                   setServicesOpen(false);
@@ -109,7 +100,7 @@ export function SiteHeader() {
                 type="button"
                 className={path.startsWith("/services") ? "active" : ""}
                 aria-expanded={servicesOpen}
-                aria-controls="services-menu"
+                aria-controls={servicesOpen ? "services-menu" : undefined}
                 onClick={() => setServicesOpen(!servicesOpen)}
               >
                 How we can help{" "}
@@ -120,7 +111,6 @@ export function SiteHeader() {
               </button>
               {servicesOpen && (
                 <div id="services-menu" className="services-menu">
-                  <span className="eyebrow">Support built around you</span>
                   {services.map((s) => (
                     <Link
                       key={s.slug}
@@ -148,15 +138,15 @@ export function SiteHeader() {
               Contact
             </Link>
           </nav>
-          <Button asChild size="small" className="header-cta">
-            <Link href="/contact">Let’s talk</Link>
+          <Button asChild variant={path === "/" ? "light" : "default"} size="small" className="header-cta">
+            <Link href="/contact?intent=consultation">Let’s talk</Link>
           </Button>
           <button
             className="mobile-toggle"
             ref={toggleRef}
             aria-label="Open navigation"
             aria-expanded={open}
-            aria-controls="mobile-navigation"
+            aria-controls={open ? "mobile-navigation" : undefined}
             onClick={() => setOpen(true)}
           >
             <Menu size={25} />
@@ -193,7 +183,7 @@ export function SiteHeader() {
                 <X />
               </button>
             </div>
-            <nav>
+            <nav onClick={() => setOpen(false)}>
               <Link href="/">Home</Link>
               <Link href="/about">About us</Link>
               <Link href="/services">How we can help</Link>
@@ -204,12 +194,10 @@ export function SiteHeader() {
                   </Link>
                 ))}
               </div>
-              <Link href="/contact">Contact</Link>
             </nav>
-            <Button asChild>
+            <Button asChild onClick={() => setOpen(false)}>
               <Link href="/contact">Start a conversation</Link>
             </Button>
-            <p className="mobile-note">People first. Always.</p>
           </div>
         </div>
       )}

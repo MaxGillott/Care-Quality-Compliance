@@ -29,46 +29,43 @@ async function test(name, fn) {
   }
 }
 try {
-  await test("Practice index responds to pointer and keyboard focus and opens the real service page", async () => {
-    await page.goto(base + "/services", { waitUntil: "networkidle" });
-    const links = page.locator("a[data-active]");
-    await expect(links).toHaveCount(6);
-    await links.nth(3).hover();
-    await expect(page.locator("[data-practice]")).toHaveAttribute(
-      "data-practice",
-      "3",
-    );
-    await links.nth(4).focus();
-    await expect(page.locator("[data-practice]")).toHaveAttribute(
-      "data-practice",
-      "4",
-    );
-    await page.keyboard.press("Enter");
-    await page.waitForURL("**/services/independent-assessments");
-    await expect(page.locator("h1")).toContainText("A fresh perspective.");
-  });
-  await test("The folio follows native scrolling and reduced motion makes it static", async () => {
+  await test("The homepage introduces the director and links to his full biography", async () => {
     await page.goto(base, { waitUntil: "networkidle" });
-    const folio = page.locator("[data-practice]");
-    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-    const before = await folio.evaluate((e) => getComputedStyle(e).transform);
-    await page.locator("#services").scrollIntoViewIfNeeded();
-    await expect
-      .poll(() => folio.evaluate((e) => getComputedStyle(e).transform))
-      .not.toBe(before);
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect
-      .poll(() => folio.evaluate((e) => getComputedStyle(e).transform))
-      .toBe("none");
-    await expect
-      .poll(() =>
-        folio
-          .locator(".art-accent")
-          .first()
-          .evaluate((e) => getComputedStyle(e).animationName),
-      )
-      .toBe("none");
-    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await expect(page.locator(".director-intro img")).toHaveAttribute("src", /umar-farooq/);
+    await expect(page.locator("#our-work h2")).toBeInViewport();
+    const sections = await page.locator("main > section").evaluateAll(items => items.map(el => el.id));
+    assert(sections.indexOf("services") < sections.indexOf("find-support"));
+    assert(sections.indexOf("find-support") < sections.indexOf("director"));
+    await page.locator(".director-intro").scrollIntoViewIfNeeded();
+    await expect(page.locator(".director-intro h2")).toBeInViewport();
+    await page.locator(".director-intro a").click();
+    await page.waitForURL("**/about#director");
+    await expect(page.locator(".profile-heading h2")).toHaveText("Meet our director");
+    await expect(page.locator(".profile")).toContainText("over 13 years");
+    await expect(page.locator(".profile")).toContainText("Integrated Care Boards");
+  });
+  await test("Service directory links stay in the reading flow and support keyboard navigation", async () => {
+    await page.goto(base, { waitUntil: "networkidle" });
+    await page.locator(".film-link").click();
+    const links = page.locator(".service-directory a");
+    await expect(links).toHaveCount(8);
+    await expect(page.locator(".service-directory svg, [data-practice]")).toHaveCount(0);
+    const styles = await links.first().evaluate(link => ({
+      rule: getComputedStyle(link.parentElement).borderTopWidth,
+      type: getComputedStyle(link).fontFamily,
+      title: getComputedStyle(document.querySelector("#services h2")).fontFamily,
+      paragraph: getComputedStyle(link.querySelector("p")).fontFamily,
+      brand: getComputedStyle(document.querySelector(".brand-wordmark")).fontFamily,
+    }));
+    assert.equal(styles.rule, "0px");
+    assert.notEqual(styles.type, styles.brand);
+    assert.notEqual(styles.title, styles.type);
+    assert.equal(styles.paragraph, styles.type);
+    await links.nth(6).focus();
+    await expect(links.nth(6)).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("h1")).toHaveText("Independent Mental Capacity Assessments");
+    await expect(page.locator("main [role=img], .eyebrow, .section-label, .practice-artwork")).toHaveCount(0);
   });
   await test("Text-led actions use the reading typeface, retain focus and never fade on hover", async () => {
     await page.goto(base, { waitUntil: "networkidle" });
@@ -104,17 +101,17 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
-    await expect(page.locator("a[data-active]")).toHaveCount(6);
-    await page.locator("a[data-active]").last().click();
-    await page.waitForURL("**/services/family-support");
+    await expect(page.locator(".service-directory a")).toHaveCount(8);
+    await page.locator(".service-directory a").last().click();
+    await page.waitForURL("**/services/lasting-power-of-attorney");
     const plain = await browser.newContext({
       javaScriptEnabled: false,
       viewport: { width: 390, height: 844 },
     });
     const fallback = await plain.newPage();
     await fallback.goto(base + "/services", { waitUntil: "networkidle" });
-    await expect(fallback.locator("a[data-active]")).toHaveCount(6);
-    await fallback.locator("a[data-active]").first().click();
+    await expect(fallback.locator(".service-directory a")).toHaveCount(8);
+    await fallback.locator(".service-directory a").first().click();
     await fallback.waitForURL("**/services/care-provider-consultancy");
     await plain.close();
   });
@@ -131,12 +128,12 @@ try {
     });
     await p.goto(base, { waitUntil: "networkidle" });
     await p.locator("#services").scrollIntoViewIfNeeded();
-    await p.locator("a[data-active]").nth(3).click();
+    await p.locator(".service-directory a").nth(3).click();
     await p.waitForLoadState("networkidle");
     assert.deepEqual(external, []);
     await clean.close();
   });
-  await test("Mobile loads one responsive poster, one font and the smaller film; motion adapts after resizing", async () => {
+  await test("Mobile loads one responsive poster, local fonts and the smaller film; motion adapts after resizing", async () => {
     const mobile = await browser.newContext({
       viewport: { width: 390, height: 844 },
       reducedMotion: "no-preference",
@@ -150,9 +147,9 @@ try {
     ).toBeVisible();
     const films = requests.filter((u) => u.pathname.endsWith(".mp4"));
     assert(films.length > 0);
-    assert(films.every((u) => u.pathname === "/video/quiet-moment-mobile.mp4"));
+    assert(films.every((u) => u.pathname === "/video/holding-hands-mobile.mp4"));
     assert.equal(
-      requests.filter((u) => u.pathname === "/images/quiet-moment-poster.jpg")
+      requests.filter((u) => u.pathname === "/images/holding-hands-poster.jpg")
         .length,
       0,
     );
@@ -160,7 +157,7 @@ try {
       requests.filter(
         (u) =>
           u.pathname === "/_next/image" &&
-          u.searchParams.get("url") === "/images/quiet-moment-poster.jpg",
+          u.searchParams.get("url") === "/images/holding-hands-poster.jpg",
       ).length,
       1,
     );
@@ -170,25 +167,63 @@ try {
           .filter((u) => u.pathname.endsWith(".woff2"))
           .map((u) => u.pathname),
       ).size,
-      1,
-    );
-    assert.equal(
-      await p.locator(".care-journey").getAttribute("data-scrub"),
-      null,
+      3,
     );
     await p.setViewportSize({ width: 1440, height: 1000 });
-    await expect(p.locator(".care-journey")).toHaveAttribute(
-      "data-scrub",
-      "true",
-    );
+    await expect(p.locator(".care-journey")).toHaveCount(0);
     await p.emulateMedia({ reducedMotion: "reduce" });
-    await expect
-      .poll(() => p.locator(".care-journey").getAttribute("data-scrub"))
-      .toBe(null);
     await expect
       .poll(() => p.locator("video").evaluate((el) => el.paused))
       .toBe(true);
     await mobile.close();
+  });
+  await test("Film depth reverses with scroll, while reduced motion keeps the image still", async () => {
+    await page.goto(base, { waitUntil: "networkidle" });
+    const offset = () => page.locator(".cinema-poster").evaluate(el =>
+      new DOMMatrixReadOnly(getComputedStyle(el).transform).m42);
+    const scrollTo = top => page.evaluate(y => window.scrollTo({top: y, behavior: "instant"}), top);
+    await scrollTo(0);
+    await expect.poll(offset).toBe(0);
+    await scrollTo(320);
+    await expect.poll(offset).toBeGreaterThan(40);
+    await scrollTo(100);
+    await expect.poll(offset).toBeLessThan(30);
+    await expect.poll(offset).toBeGreaterThan(0);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(page.locator(".cinema-poster")).toHaveCSS("transform", "none");
+    await expect(page.locator(".portrait img")).toHaveCSS("transform", "none");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+  });
+  await test("The mobile photograph opens to both edges without horizontal scrolling", async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const frame = page.locator(".consultancy-photo");
+    const masks = () => frame.evaluate(el => ["::before", "::after"].map(side =>
+      new DOMMatrixReadOnly(getComputedStyle(el, side).transform).m11));
+    await expect.poll(masks).toEqual([1, 1]);
+    await frame.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
+    await expect.poll(masks).toEqual([0, 0]);
+    // The 5.5vw gutter can leave a fractional CSS pixel after grid rounding.
+    const edges = await frame.evaluate(el => {
+      const {left, right} = el.getBoundingClientRect();
+      return [Math.round(left), Math.round(right), document.documentElement.scrollWidth];
+    });
+    assert.deepEqual(edges, [0, 390, 390]);
+  });
+  await test("The portrait stays alongside the biography only on tall, wide screens with motion", async () => {
+    await page.goto(base + "/about#director", {waitUntil: "networkidle"});
+    const heading = page.locator(".profile-heading");
+    await expect(heading).toHaveCSS("position", "static");
+    await page.setViewportSize({width: 1440, height: 900});
+    await expect(heading).toHaveCSS("position", "sticky");
+    await page.locator(".profile").evaluate(el =>
+      window.scrollTo({top: el.offsetTop + 240, behavior: "instant"}));
+    await expect(heading).toBeInViewport({ratio: 1});
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(heading).toHaveCSS("position", "static");
+    await expect(page.locator(".portrait img")).toHaveCSS("transform", "none");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.setViewportSize({width: 1280, height: 600});
+    await expect(heading).toHaveCSS("position", "static");
   });
 } finally {
   await fs.mkdir("test-results", { recursive: true });

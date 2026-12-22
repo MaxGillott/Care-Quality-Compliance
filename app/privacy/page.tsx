@@ -16,8 +16,7 @@ export default function PrivacyPage() {
             <ChevronRight size={11} />
             <span aria-current="page">Privacy & cookies</span>
           </nav>
-          <span className="eyebrow">YOUR INFORMATION, TREATED WITH CARE</span>
-          <h1>Privacy & cookies.</h1>
+          <h1>Privacy & cookies</h1>
           <p className="intro-description">
             A clear explanation of what this website does with your information.
           </p>

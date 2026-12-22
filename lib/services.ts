@@ -3,23 +3,24 @@ export type Service = {
   title: string;
   shortTitle: string;
   intro: string;
-  headline: string;
+  group: "providers" | "individuals";
+  closing?: string;
   description: string;
   audience: string;
   items: string[];
   outcomes: { title: string; text: string }[];
   faqs: { question: string; answer: string }[];
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
 };
 export const services: Service[] = [
   {
     slug: "care-provider-consultancy",
+    group: "providers",
     title: "Care Provider Consultancy",
     shortTitle: "Care provider consultancy",
     intro:
       "Practical guidance to build stronger services, support your teams and deliver better care.",
-    headline: "Stronger services. Better care.",
     description:
       "Running a care service brings responsibility, complexity and constant change. We work alongside you to understand your service, identify what needs attention and turn professional advice into practical improvements.",
     audience:
@@ -67,16 +68,14 @@ export const services: Service[] = [
           "Support can be focused on a particular concern or developed into a longer improvement programme. We will discuss your needs and agree the work and fees before we begin.",
       },
     ],
-    image: "/images/consultancy.jpg",
-    imageAlt: "Two professionals listening and talking at a table",
   },
   {
     slug: "quality-and-compliance",
+    group: "providers",
     title: "Quality & Compliance",
     shortTitle: "Quality & compliance",
     intro:
       "An independent view of your practice, with clear steps towards safe, person-centred care.",
-    headline: "Confidence in the quality of your care.",
     description:
       "Good compliance is more than having the right paperwork. It means understanding what is happening in your service and having the systems, culture and accountability to respond. We help you bring that picture into focus.",
     audience:
@@ -124,16 +123,14 @@ export const services: Service[] = [
           "We agree the outputs with you before starting. This can include a written report and a prioritised improvement plan with practical recommendations.",
       },
     ],
-    image: "/images/care-conversation.jpg",
-    imageAlt: "Hands held together in a reassuring gesture",
   },
   {
     slug: "procurement-and-contracts",
+    group: "providers",
     title: "Procurement & Contracts",
     shortTitle: "Procurement & contracts",
     intro:
       "From contract readiness to compelling tenders, support to take your next step with confidence.",
-    headline: "From compliance to opportunity.",
     description:
       "Your organisation has something valuable to offer. We help you demonstrate it clearly. From procurement registration and contract readiness to tender preparation and bid writing, our support brings together care expertise and a practical understanding of procurement.",
     audience:
@@ -181,16 +178,14 @@ export const services: Service[] = [
           "We support both adult and children’s social care providers. We will discuss the opportunity and confirm whether our expertise is the right fit before agreeing the work.",
       },
     ],
-    image: "/images/consultancy.jpg",
-    imageAlt: "Professionals discussing an opportunity together",
   },
   {
     slug: "training-and-development",
+    group: "providers",
     title: "Training & Development",
     shortTitle: "Training & development",
     intro:
       "Relevant, practical learning that builds confident professionals and capable teams.",
-    headline: "Confident people. Stronger teams.",
     description:
       "The best training connects professional knowledge to the situations your team faces every day. We provide learning that supports sound judgement, person-centred practice and a shared understanding of what good care looks like.",
     audience:
@@ -240,16 +235,14 @@ export const services: Service[] = [
           "We do not claim accreditation for this catalogue. Any specific recognition, assessment or attendance documentation will be confirmed in the proposal for your training.",
       },
     ],
-    image: "/images/consultancy.jpg",
-    imageAlt: "A professional sharing knowledge with a colleague",
   },
   {
     slug: "independent-assessments",
+    group: "individuals",
     title: "Independent Assessments",
     shortTitle: "Independent assessments",
     intro:
       "Objective assessments and professional reports that keep the individual at the centre.",
-    headline: "A clear perspective when it matters.",
     description:
       "Some situations need a fresh, independent professional view. Our experienced professionals take a holistic approach to gathering information, understanding circumstances and considering the needs and wishes of the individual.",
     audience:
@@ -258,7 +251,7 @@ export const services: Service[] = [
       "Care and support assessments",
       "Independent care reviews",
       "Care planning assessments",
-      "Mental capacity-related work",
+      "Decision-specific mental capacity assessments",
       "Best-interest considerations",
       "Safeguarding reviews",
       "Professional reports",
@@ -297,16 +290,14 @@ export const services: Service[] = [
           "Start with a brief, general outline of the support you need. Please do not send medical records, case files or other sensitive personal information through the initial enquiry form.",
       },
     ],
-    image: "/images/care-conversation.jpg",
-    imageAlt: "A close-up of a supportive hand being held",
   },
   {
     slug: "family-support",
+    group: "individuals",
     title: "Family Support",
     shortTitle: "Family support",
     intro:
       "A listening ear and independent guidance when someone you love needs support.",
-    headline: "You don’t have to work it all out alone.",
     description:
       "When someone you love needs care, knowing what to do next can feel overwhelming. If you are worried about their care, disagree with a decision or simply need help understanding the system, we can listen, explain and help you consider your next steps.",
     audience:
@@ -351,11 +342,51 @@ export const services: Service[] = [
       {
         question: "What if someone is at immediate risk?",
         answer:
-          "This is not an emergency service. If someone is in immediate danger, call 999. For a safeguarding concern, contact the relevant local authority adult or children’s safeguarding team. NHS 111 can advise on urgent medical concerns that are not life-threatening.",
+          "If someone is in immediate danger or there’s a life-threatening medical emergency, call 999. For safeguarding concerns, contact the relevant local authority’s safeguarding team.",
       },
     ],
     image: "/images/family-support.jpg",
     imageAlt: "A woman offering support to an older man in a comfortable home",
+  },
+  {
+    slug: "mental-capacity-assessments",
+    group: "individuals",
+    title: "Independent Mental Capacity Assessments",
+    shortTitle: "Independent mental capacity assessments",
+    intro: "Ask for an assessment of someone’s capacity to make a specific decision.",
+    description: "We provide specialist, independent and decision-specific mental capacity assessments for individuals, families, solicitors, care providers and professional organisations.",
+    audience: "We conduct assessments in accordance with the Mental Capacity Act 2005, keeping individual rights, dignity and autonomy at the forefront of our practice.",
+    items: [
+      "Property and financial affairs",
+      "Health and welfare decisions",
+      "Accommodation and care arrangements",
+      "Capacity to make a Lasting Power of Attorney (LPA)",
+      "Court of Protection deputyship applications",
+      "Complex and disputed mental capacity matters",
+    ],
+    closing: "We deliver objective, evidence-based assessments and comprehensive professional reports tailored to individual circumstances.",
+    outcomes: [],
+    faqs: [],
+  },
+  {
+    slug: "lasting-power-of-attorney",
+    group: "individuals",
+    title: "Lasting Power of Attorney (LPA) Support",
+    shortTitle: "Lasting Power of Attorney (LPA) support",
+    intro: "Get help preparing and registering a Lasting Power of Attorney.",
+    description: "We provide professional guidance and practical assistance to individuals and families seeking to protect their future interests and ensure their wishes are respected.",
+    audience: "We can help you prepare and register either type of Lasting Power of Attorney.",
+    items: [
+      "Health and Welfare LPAs",
+      "Property and Financial Affairs LPAs",
+      "Application preparation and completion",
+      "Independent mental capacity assessments, where appropriate",
+      "Certificate provider services, subject to eligibility and suitability",
+      "Application and registration support",
+    ],
+    closing: "Our approach is confidential, compassionate and person-centred, helping you navigate important decisions with clarity and confidence.",
+    outcomes: [],
+    faqs: [],
   },
 ];
 export const values = [

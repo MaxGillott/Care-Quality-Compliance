@@ -16,13 +16,12 @@ export default function AccessibilityPage() {
             <ChevronRight size={11} />
             <span aria-current="page">Accessibility</span>
           </nav>
-          <span className="eyebrow">SUPPORT SHOULD BE ACCESSIBLE</span>
           <h1>A website for everyone.</h1>
           <p className="intro-description">
             We want you to be able to understand our services and contact us in
             a way that works for you.
           </p>
-          <p className="legal-updated">Last updated: 4 October 2026</p>
+          <p className="legal-updated">Last updated: 22 December 2026</p>
         </div>
       </section>
       <section className="section">
@@ -68,11 +67,10 @@ export default function AccessibilityPage() {
           </p>
           <h2>Animations and readability</h2>
           <p>
-            The site follows the reduced-motion setting on your device. The
-            homepage film stays still when reduced motion or data saving is
-            requested, unless you choose to play it. The scroll-led care journey
-            becomes four ordinary, readable sections on mobile or with reduced
-            motion. You can also enlarge text using your browser’s zoom
+            Turn on reduced motion on your device to stop the scroll effects
+            and menu animations. The homepage film stays still when reduced
+            motion or data saving is requested, unless you choose to play it.
+            You can also enlarge text using your browser’s zoom
             controls. Our colour palette is designed to keep text readable, and
             information is not communicated through colour alone.
           </p>

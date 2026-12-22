@@ -1,45 +1,29 @@
 import Link from "next/link";
-
-import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
-export function CtaSection() {
+
+export function CtaSection({ service }: { service?: string }) {
+  const contact = service ? `/contact?service=${service}` : "/contact";
   return (
-    <section className="closing-section">
+    <section className="closing-section bleed">
       <div className="container">
-        <Reveal>
-          <div className="closing-top">
-            <span className="eyebrow">
-              YOUR NEXT STEP STARTS WITH A CONVERSATION
-            </span>
-            <span className="closing-location">
-              INDEPENDENT SUPPORT, ACROSS ENGLAND
-            </span>
-          </div>
-          <div className="closing-main">
-            <h2>
-              Let’s make
-              <br />
-              care better.
-            </h2>
-            <div>
-              <p>
-                Tell us what’s on your mind.
-                <br />
-                We’ll listen, understand and find
-                <br />a practical way forward, together.
-              </p>
-              <Button asChild variant="light" className="closing-action">
-                <Link href="/contact">Start a conversation</Link>
-              </Button>
-              <Link
-                href="/contact?intent=consultation"
-                className="closing-consultation"
-              >
+        <div className="closing-top">
+          <span>Your next step starts with a conversation</span>
+          <span>Independent support, across England</span>
+        </div>
+        <div className="closing-main">
+          <h2>Let’s make<br />care better.</h2>
+          <div>
+            <p>Tell us what’s on your mind. We’ll listen and find a practical way forward together.</p>
+            <Button asChild variant="light">
+              <Link href={contact}>{service ? "Contact our specialist team" : "Start a conversation"}</Link>
+            </Button>
+            {!service && (
+              <Link href="/contact?intent=consultation" className="text-link">
                 Or request a consultation
               </Link>
-            </div>
+            )}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

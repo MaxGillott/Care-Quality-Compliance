@@ -3,152 +3,87 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { values } from "@/lib/services";
 import { pageMetadata } from "@/lib/site";
-import { Reveal } from "@/components/ui/reveal";
 import { CtaSection } from "@/components/cta-section";
+
 export const metadata = pageMetadata(
-  "About Us",
-  "Meet the approach behind Care Quality Compliance. Led by Social Workers, Health Care and Medical Professionals, with independent advice and a human approach.",
+  "About us",
+  "Meet Umar Farooq, Director, Lead Consultant and qualified social worker, and learn about the team at Care Quality Compliance.",
   "/about",
 );
+
 export default function AboutPage() {
   return (
     <>
-      <section className="page-intro">
+      <section className="page-intro about-intro bleed">
         <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
-            <ChevronRight size={11} />
+            <ChevronRight size={11} aria-hidden="true" />
             <span aria-current="page">About us</span>
           </nav>
-          <span className="eyebrow">EXPERIENCE YOU CAN TRUST</span>
-          <h1>
-            Professional by nature.
-            <br />
-            <span>Human at heart.</span>
-          </h1>
+          <h1>Professional by nature.<br />Human at heart.</h1>
           <p className="intro-description">
             Care Quality Compliance brings together professional expertise and
             genuine compassion. We help people, strengthen services and create
             better opportunities across health and social care in England.
           </p>
+          <Link href="#director" className="text-link">Meet our director</Link>
         </div>
       </section>
-      <section className="section">
-        <div className="container story-grid">
-          <Reveal className="story-copy">
-            <span className="eyebrow">A LITTLE ABOUT US</span>
-            <h2>
-              We understand the system.
-              <br />
-              We never lose sight of the person.
-            </h2>
-            <p>
-              Families can struggle to navigate systems. Care providers face
-              increasing expectations around quality and compliance.
-              Organisations need the right people, processes and evidence to
-              demonstrate that they can deliver excellent care.
-            </p>
-            <p>
-              Our team understands these challenges from professional
-              experience. Led by experienced Social Workers, Health Care and
-              Medical Professionals, we bring knowledge of safeguarding,
-              assessment, care planning, quality assurance, workforce
-              development, compliance and procurement.
-            </p>
-            <p>
-              Our approach is professional and independent, but always grounded
-              in compassion. We see the person behind the process.
-            </p>
-            <Link className="text-link" href="/contact">
-              Find out how we can work together
-            </Link>
-          </Reveal>
-          <Reveal className="story-image" delay={100}>
+      <section className="container profile section" id="director">
+        <div className="profile-heading">
+          <h2>Meet our director</h2>
+          <div className="portrait">
             <Image
-              src="/images/consultancy.jpg"
-              alt="Two professionals listening carefully and discussing a plan"
-              fill
-              sizes="(max-width:700px) 90vw, 45vw"
+              src="/images/umar-farooq.png"
+              alt="Umar Farooq at his desk"
+              width={1536}
+              height={1024}
+              preload
+              sizes="(max-width:760px) 90vw, (max-width:1440px) 39vw, 550px"
             />
-          </Reveal>
+          </div>
+          <h3>Umar Farooq</h3>
+          <p>Director &amp; Lead Consultant | Qualified Social Worker</p>
         </div>
-      </section>
-      <section className="about-statement">
-        <div className="container">
-          <span className="eyebrow">OUR BELIEF</span>
-          <h2>
-            Good care starts with understanding
-            <br className="desktop-only" /> the person, not simply the service.
-          </h2>
+        <div className="prose">
+          <p className="lead">Expertise in compliance, excellence in care and confidence in leadership</p>
           <p>
-            Whether we’re supporting a family or an organisation, our focus is
-            on practical solutions that keep people at the centre.
+            With over 13 years of professional experience across health and social care, I am a qualified social worker and experienced senior leader with extensive expertise in regulatory compliance, statutory safeguarding, strategic leadership and organisational improvement.
           </p>
+          <p>
+            Throughout my career, I have held senior leadership positions across local authorities, multi-agency safeguarding services, NHS hospital settings and community-based services. This has equipped me with a comprehensive understanding of regulatory frameworks, statutory responsibilities and the strategic and operational complexities of the sector.
+          </p>
+          <p>
+            My specialist expertise encompasses CQC compliance, inspection readiness, complex safeguarding investigations, serious case reviews, governance, quality assurance and risk management. I also bring extensive experience in integrated health and social care, NHS Continuing Healthcare (CHC), commissioning, complex funding arrangements and partnership working with Integrated Care Boards (ICBs).
+          </p>
+          <p>
+            As Director of Care Quality Compliance, I have brought together a highly skilled multidisciplinary team, supported by an extensive network of sector specialists who share my commitment to professional excellence and meaningful improvement.
+          </p>
+          <p>
+            My leadership philosophy is founded on integrity, accountability and the belief that excellence in care extends far beyond regulatory compliance. I am passionate about raising professional standards, empowering organisations and championing the rights, dignity, safety and wellbeing of individuals and families.
+          </p>
+          <p>
+            Through Care Quality Compliance, my vision is to positively influence the sector, strengthen professional practice and ultimately improve lives.
+          </p>
+          <p className="signoff">Empowering organisations, supporting families, strengthening compliance and improving lives.</p>
         </div>
       </section>
-      <section className="section" id="values">
-        <div className="container">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">WHAT GUIDES US</span>
-              <h2>
-                People first.
-                <br />
-                Always.
-              </h2>
-            </div>
-            <p
-              className="approach-description"
-              style={{ color: "var(--muted)" }}
-            >
-              Six values guide how we listen, advise and work alongside the
-              people who place their trust in us.
-            </p>
-          </div>
-          <div className="values-grid">
-            {values.map((v, i) => (
-              <Reveal key={v.title} delay={(i % 2) * 80}>
-                <div className="value-item">
-                  <span>0{i + 1}</span>
-                  <div>
-                    <h3>{v.title}</h3>
-                    <p>{v.text}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="section outcomes-section">
-        <div className="container story-grid">
+      <section className="section team" id="values">
+        <div className="container split">
           <div>
-            <span className="eyebrow">
-              PROFESSIONAL EXPERTISE. PRACTICAL SUPPORT.
-            </span>
-            <h2>
-              A partner in
-              <br />
-              your next chapter.
-            </h2>
-          </div>
-          <div className="story-copy">
+            <h2>What guides our team</h2>
             <p>
-              We don’t believe in identifying problems and simply leaving you
-              with a report. We listen to the circumstances, assess the
-              available evidence, identify areas of concern or opportunity and
-              work towards practical solutions.
+              Our social workers, healthcare and medical professionals help families
+              understand care decisions and work with providers to improve their services.
             </p>
-            <p>
-              For care providers, that means helping you strengthen your
-              organisation and prepare for future opportunities. For families,
-              it means helping you understand complex systems and keeping the
-              person you care about at the centre.
-            </p>
-            <Link href="/services" className="text-link">
-              Explore our expertise
-            </Link>
+            <Link href="/services" className="text-link">Explore our services</Link>
           </div>
+          <dl className="values">
+            {values.map(({ title, text }) => (
+              <div key={title}><dt>{title}</dt><dd>{text}</dd></div>
+            ))}
+          </dl>
         </div>
       </section>
       <CtaSection />

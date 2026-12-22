@@ -2,15 +2,33 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
+import { services } from "@/lib/services";
 import { SiteFooter } from "@/components/site-footer";
 import { siteUrl, structuredData } from "@/lib/site";
 import "./globals.css";
 import "./editorial.css";
-import "./atelier.css";
+import "./contact.css";
 import "./controls.css";
-const bodyFont = localFont({
+import "./service-pages.css";
+import "./motion.css";
+const brandFont = localFont({
   src: "../public/fonts/ibm-plex-sans.woff2",
   weight: "100 700",
+  style: "normal",
+  variable: "--font-brand",
+  display: "swap",
+});
+const displayFont = localFont({
+  src: "../public/fonts/source-serif-4.woff2",
+  weight: "200 900",
+  style: "normal",
+  variable: "--font-display",
+  adjustFontFallback: "Times New Roman",
+  display: "swap",
+});
+const bodyFont = localFont({
+  src: "../public/fonts/source-sans-3.woff2",
+  weight: "200 900",
   style: "normal",
   variable: "--font-body",
   display: "swap",
@@ -36,7 +54,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Care Quality Compliance. Professional expertise. Compassionate care.",
+        alt: "Care Quality Compliance | Independent health and social care consultancy",
       },
     ],
   },
@@ -62,19 +80,21 @@ export default async function RootLayout({
       "Safeguarding",
       "Professional training",
       "Independent assessments",
+      "Independent mental capacity assessments",
+      "Lasting Power of Attorney support",
     ],
   };
   return (
     <html
       lang="en-GB"
       data-scroll-behavior="smooth"
-      className={bodyFont.variable}
+      className={`${bodyFont.variable} ${displayFont.variable} ${brandFont.variable}`}
     >
       <body>
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <SiteHeader />
+        <SiteHeader services={services.map(({slug, title}) => ({slug, title}))} />
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>

@@ -2,11 +2,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowLeft,
   Check,
   LockKeyhole,
   LoaderCircle,
-  Send,
   CircleCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -39,7 +37,7 @@ export function EnquiryForm({
   const [data, setData] = useState<FormData>({
     audience:
       initialService === "family-support" ? "Family member / relative" : "",
-    interest: serviceInterests[initialService] || "",
+    interest: Object.hasOwn(serviceInterests, initialService) ? serviceInterests[initialService] : "",
     name: "",
     email: "",
     phone: "",
@@ -170,7 +168,7 @@ export function EnquiryForm({
           Your enquiry has been sent to our team. We’ll review what you’ve
           shared and contact you using the details you provided.
         </p>
-        <p>We look forward to finding a way forward together.</p>
+        <p>You can close this page now.</p>
         <Button asChild variant="outline">
           <Link href="/">Back to home</Link>
         </Button>
@@ -232,7 +230,7 @@ export function EnquiryForm({
             </h2>
             <p>
               {step === 1
-                ? "A few details will help us find the right support for you."
+                ? "Choose the options that best describe your situation."
                 : step === 2
                   ? "Tell us a little about yourself and what you need."
                   : "Take a moment to check your details before sending."}
@@ -245,7 +243,7 @@ export function EnquiryForm({
               tabIndex={-1}
               ref={errorRef}
             >
-              <strong>Please check the following:</strong>
+              <strong>Please check these details.</strong>
               <ul>
                 {Object.entries(errors).map(([key, message]) => (
                   <li key={key}>
@@ -399,7 +397,7 @@ export function EnquiryForm({
                   <dt>Support needed</dt>
                   <dd>
                     {data.interest}
-                    {consultation ? " · Consultation requested" : ""}
+                    {consultation ? " (consultation requested)" : ""}
                   </dd>
                 </div>
                 <div>
@@ -473,13 +471,11 @@ export function EnquiryForm({
                 }}
                 disabled={sending}
               >
-                <ArrowLeft size={14} />
                 Back
               </button>
             ) : (
               <p>
-                <LockKeyhole size={12} aria-hidden="true" /> Just a
-                conversation. No obligation.
+                <LockKeyhole size={12} aria-hidden="true" /> There’s no obligation to proceed.
               </p>
             )}
             <Button type="submit" disabled={sending}>
@@ -499,7 +495,7 @@ export function EnquiryForm({
           </div>
         </div>
         <p className="form-privacy">
-          Your privacy matters. No marketing lists. No tracking cookies.
+          We only use your details to respond to your enquiry.
           <br />
           Read our <Link href="/privacy">privacy notice</Link>. Fields marked *
           are required.

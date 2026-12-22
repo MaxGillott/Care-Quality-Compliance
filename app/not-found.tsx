@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 export default function NotFound() {
   return (
     <section className="not-found">
-      <span className="eyebrow">A SMALL DETOUR</span>
       <h1>
         Let’s get you
         <br />

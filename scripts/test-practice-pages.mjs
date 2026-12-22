@@ -25,6 +25,8 @@ const slugs = [
   "training-and-development",
   "independent-assessments",
   "family-support",
+  "mental-capacity-assessments",
+  "lasting-power-of-attorney",
 ];
 async function test(name, fn) {
   try {
@@ -52,7 +54,7 @@ async function draft(interest) {
   return await page.locator("#message").inputValue();
 }
 try {
-  await test("Six distinct service pages reflow from 320px to desktop and in a short zoom-equivalent viewport", async () => {
+  await test("Eight distinct service pages reflow from 320px to desktop and in a short zoom-equivalent viewport", async () => {
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
       for (const slug of slugs) {
@@ -146,7 +148,7 @@ try {
     await visit("independent-assessments");
     await page.getByRole("button", { name: /A professional report/ }).click();
     await expect(page.locator(".report-folio h4")).toHaveText(
-      "Clear reasoning. A useful report.",
+      "What a professional report covers",
     );
     await expect(page.locator(".report-folio li")).toHaveCount(4);
     await page.getByRole("link", { name: "Discuss the scope" }).click();
@@ -165,9 +167,7 @@ try {
     await expect(
       page.getByRole("link", { name: "999", exact: true }),
     ).toHaveAttribute("href", "tel:999");
-    await expect(
-      page.getByRole("link", { name: "NHS 111", exact: true }),
-    ).toHaveAttribute("href", "tel:111");
+    await expect(page.locator(".urgent-help")).toContainText("life-threatening medical emergency");
     await page
       .getByRole("link", { name: "Talk to someone who understands" })
       .click();
@@ -175,6 +175,24 @@ try {
       page.getByLabel("Family member / relative", { exact: true }),
     ).toBeChecked();
     await expect(page.locator("#interest")).toHaveValue("Family support");
+  });
+  await test("Both specialist pages list six services and preselect the correct enquiry", async () => {
+    for (const [slug, interest] of [
+      ["mental-capacity-assessments", "Mental capacity assessment"],
+      ["lasting-power-of-attorney", "Lasting Power of Attorney"],
+    ]) {
+      await visit(slug);
+      await expect(page.locator(".service-scope li")).toHaveCount(6);
+      await expect(page.locator(".service-heading")).toContainText(
+        slug === "mental-capacity-assessments" ? "Mental Capacity Act 2005" : "subject to eligibility and suitability"
+      );
+      await page.getByRole("link", {name: "Contact our specialist team"}).click();
+      await expect(page.locator("#interest")).toHaveValue(interest);
+      await expect(page.getByRole("link", {name: "999", exact: true})).toHaveAttribute("href","tel:999");
+      await page.getByLabel("Other", {exact: true}).check();
+      await page.getByRole("button", {name: "Continue"}).click();
+      await expect(page.locator("#message")).toBeVisible();
+    }
   });
   await test("Unknown or repeated review, tender and report choices never become form content", async () => {
     for (const query of [

@@ -197,7 +197,7 @@ export const assessmentPurposes = [
   {
     id: "report",
     label: "A professional report",
-    title: "Clear reasoning. A useful report.",
+    title: "What a professional report covers",
     text: "Professional reporting for an agreed purpose, setting out the information considered and the reasoning behind the findings.",
     sections: [
       "Purpose, intended audience and scope",

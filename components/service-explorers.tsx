@@ -50,7 +50,6 @@ function ExplorerTabs({
           onClick={() => onChange(i)}
           onKeyDown={(e) => keyDown(e, i)}
         >
-          <span className="tab-number">0{i + 1}</span>
           <span>{item.label}</span>
         </button>
       ))}
@@ -79,25 +78,17 @@ export function EvidenceExplorer() {
           className="evidence-panel"
         >
           <div className="evidence-questions">
-            <span className="section-label">
-              THE QUESTIONS BEHIND THE PAPERWORK
-            </span>
             <h3>{area.title}</h3>
             <p>{area.intro}</p>
             <ol>
-              {area.questions.map((q, index) => (
+              {area.questions.map((q) => (
                 <li key={q}>
-                  <span>0{index + 1}</span>
                   {q}
                 </li>
               ))}
             </ol>
           </div>
           <div className="evidence-document">
-            <div className="document-masthead">
-              <span>REVIEW NOTES</span>
-              <span>{String(i + 1).padStart(2, "0")} / 04</span>
-            </div>
             <dl>
               <div>
                 <dt>Information we may consider</dt>
@@ -109,8 +100,7 @@ export function EvidenceExplorer() {
               </div>
             </dl>
             <p className="document-note">
-              An example of our review approach, not an assessment of your
-              service or a regulatory checklist.
+              This example illustrates how we carry out a review. It does not assess your service or replace regulatory guidance.
             </p>
             <Button asChild variant="outline">
               <Link
@@ -147,17 +137,12 @@ export function TenderJourney() {
           className="tender-panel"
         >
           <div className="tender-chapter">
-            <span className="chapter-figure" aria-hidden="true">
-              0{i + 1}
-            </span>
             <div>
-              <span className="section-label">THE QUESTION TO START WITH</span>
               <h3>{stage.question}</h3>
               <p>{stage.text}</p>
             </div>
           </div>
           <div className="tender-brief">
-            <span className="section-label">A USEFUL STARTING BRIEF</span>
             <h4>{stage.title}</h4>
             <ul>
               {stage.bring.map((item) => (
@@ -169,7 +154,7 @@ export function TenderJourney() {
             </ul>
             <div className="tender-support">
               <span>Where we can help</span>
-              <p>{stage.support.join(" · ")}</p>
+              <p>{stage.support.join(", ")}</p>
             </div>
             <Button asChild>
               <Link
@@ -227,16 +212,13 @@ export function CourseCatalogue() {
         </p>
       </div>
       <div className="course-index">
-        {trainingTopics.map((topic, i) => (
+        {trainingTopics.map((topic) => (
           <details
             key={topic.id}
             className="course-row"
             hidden={group !== "All topics" && category(topic.id) !== group}
           >
             <summary>
-              <span className="course-number">
-                {String(i + 1).padStart(2, "0")}
-              </span>
               <span className="course-name">
                 <span>{category(topic.id)}</span>
                 <strong>{topic.label}</strong>
@@ -259,7 +241,7 @@ export function CourseCatalogue() {
           </details>
         ))}
       </div>
-      <a href="#training-planner" className="catalogue-to-plan">
+      <a href="#training-planner" className="text-link">
         Combine topics into a tailored plan{" "}
       </a>
     </div>
@@ -271,12 +253,7 @@ export function AssessmentOutline() {
   return (
     <div className="assessment-outline">
       <div className="assessment-choices">
-        <span className="section-label">START WITH THE PURPOSE</span>
-        <h3>
-          What do you need
-          <br />
-          to understand?
-        </h3>
+        <h3>Choose a purpose</h3>
         <div role="group" aria-label="Assessment purpose">
           {assessmentPurposes.map((p, i) => (
             <button
@@ -285,7 +262,6 @@ export function AssessmentOutline() {
               onClick={() => setActive(i)}
               aria-pressed={active === i}
             >
-              <span>0{i + 1}</span>
               {p.label}
             </button>
           ))}
@@ -296,16 +272,11 @@ export function AssessmentOutline() {
         </p>
       </div>
       <div className="report-folio" aria-live="polite" aria-atomic="true">
-        <div className="folio-heading">
-          <span>AN ILLUSTRATIVE REPORT OUTLINE</span>
-          <span>0{active + 1}</span>
-        </div>
         <h4>{purpose.title}</h4>
         <p>{purpose.text}</p>
         <ol>
-          {purpose.sections.map((section, i) => (
+          {purpose.sections.map((section) => (
             <li key={section}>
-              <span>{String(i + 1).padStart(2, "0")}</span>
               {section}
             </li>
           ))}

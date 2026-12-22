@@ -25,6 +25,8 @@ const paths = [
   "/services/training-and-development",
   "/services/independent-assessments",
   "/services/family-support",
+  "/services/mental-capacity-assessments",
+  "/services/lasting-power-of-attorney",
   "/contact",
   "/privacy",
   "/accessibility",
@@ -42,7 +44,7 @@ async function test(name, fn) {
   }
 }
 try {
-  await test("All 13 pages render with unique titles and one H1", async () => {
+  await test("All 15 pages render with unique titles and one H1", async () => {
     const titles = new Set();
     for (const path of paths) {
       const response = await page.goto(base + path, {

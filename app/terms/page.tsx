@@ -16,13 +16,12 @@ export default function TermsPage() {
             <ChevronRight size={11} />
             <span aria-current="page">Terms of use</span>
           </nav>
-          <span className="eyebrow">CLEAR FROM THE START</span>
           <h1>Terms of use.</h1>
           <p className="intro-description">
             Please read these terms when using the Care Quality Compliance
             website.
           </p>
-          <p className="legal-updated">Last updated: 3 October 2026</p>
+          <p className="legal-updated">Last updated: 22 December 2026</p>
         </div>
       </section>
       <section className="section">
@@ -54,10 +53,9 @@ export default function TermsPage() {
           <h2>Urgent concerns</h2>
           <p>
             This website and its enquiry form are not emergency or safeguarding
-            reporting services. If someone is in immediate danger, call 999. For
-            safeguarding concerns, contact the relevant local authority. For
-            urgent medical advice where there is no immediate danger, use NHS
-            111.
+            reporting services. If someone is in immediate danger or there is a
+            life-threatening medical emergency, call <a href="tel:999">999</a>.
+            For safeguarding concerns, contact the relevant local authority.
           </p>
           <h2>Appropriate use</h2>
           <p>

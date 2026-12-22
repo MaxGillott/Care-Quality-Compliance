@@ -15,7 +15,6 @@ export function ConsultancyFinder() {
   return (
     <div className="finder-layout">
       <div className="finder-question">
-        <span className="tool-label">A STARTING POINT, BUILT AROUND YOU</span>
         <h3>What’s on your mind?</h3>
         <p>Choose the situation that feels closest to yours.</p>
         <div
@@ -31,33 +30,25 @@ export function ConsultancyFinder() {
               className={selected === i ? "is-selected" : ""}
               onClick={() => setSelected(i)}
             >
-              <span>0{i + 1}</span>
               {p.label}
             </button>
           ))}
         </div>
         <p className="tool-footnote">
-          Every service is different. This is a conversation starter, not a
-          compliance assessment.
+          These suggestions can help you prepare for a conversation with us.
         </p>
       </div>
       <div className="finder-result" aria-live="polite" aria-atomic="true">
-        <div className="result-topline">
-          <span>A POSSIBLE WAY FORWARD</span>
-          <span>0{selected + 1} / 03</span>
-        </div>
         <h4>{path.title}</h4>
         <p>{path.intro}</p>
         <ol>
-          {path.steps.map((step, i) => (
+          {path.steps.map((step) => (
             <li key={step}>
-              <span>{i + 1}</span>
               {step}
             </li>
           ))}
         </ol>
         <div className="finder-outcome">
-          <span>WORKING TOWARDS</span>
           <p>{path.outcome}</p>
         </div>
         <Link
@@ -92,7 +83,6 @@ export function TrainingPlanner() {
   return (
     <div className="training-layout">
       <div className="training-options">
-        <span className="tool-label">BUILD A FIRST OUTLINE</span>
         <h3>What would help your team?</h3>
         <p>Choose up to four priorities. We’ll tailor the detail together.</p>
         <div className="team-selector">
@@ -134,15 +124,14 @@ export function TrainingPlanner() {
           })}
         </div>
         <p className="tool-footnote">
-          These are starting priorities, not fixed courses or accredited
-          qualifications.
+          We’ll agree course content and delivery with you.
         </p>
       </div>
       <div className="learning-outline">
         <div className="outline-heading">
-          <span>YOUR LEARNING OUTLINE</span>
+          <span>Your training plan</span>
           <span aria-live="polite">
-            {selected.length.toString().padStart(2, "0")} / 04
+            {selected.length} of 4 selected
           </span>
         </div>
         <div className="outline-team">
@@ -150,9 +139,8 @@ export function TrainingPlanner() {
         </div>
         {plan.length ? (
           <ol className="selected-topics">
-            {plan.map((t, i) => (
+            {plan.map((t) => (
               <li key={t.id}>
-                <span className="module-number">0{i + 1}</span>
                 <div>
                   <strong>{t.label}</strong>
                   <p>{t.description}</p>
@@ -169,12 +157,6 @@ export function TrainingPlanner() {
           </ol>
         ) : (
           <div className="empty-outline">
-            <span className="outline-line" />
-            <p>
-              Good learning starts
-              <br />
-              with the right questions.
-            </p>
             <span>Select a topic to start your outline.</span>
           </div>
         )}
@@ -195,7 +177,7 @@ export function TrainingPlanner() {
               </button>
             </>
           ) : (
-            <p>Your selected topics will travel with your enquiry.</p>
+            <p>We’ll include your choices in your enquiry.</p>
           )}
         </div>
       </div>
@@ -204,62 +186,25 @@ export function TrainingPlanner() {
 }
 
 export function ServiceWorkbench() {
-  const [active, setActive] = useState<"consultancy" | "training">(
-    "consultancy",
-  );
+  const [active, setActive] = useState<"consultancy" | "training" | null>(null);
   return (
-    <section className="workbench-section section" id="find-support">
-      <div className="container">
-        <div className="workbench-heading">
-          <div>
-            <span className="eyebrow">LET’S MAKE IT RELEVANT TO YOU</span>
-            <h2>
-              A useful place
-              <br />
-              to start.
-            </h2>
-          </div>
-          <p>
-            One service may need a clearer picture.
-            <br />
-            Another may need a more confident team.
-            <br />
-            Start with what matters to yours.
-          </p>
-        </div>
-        <div
-          className="workbench-tabs"
-          role="group"
-          aria-label="Choose a support tool"
-        >
-          <button
-            type="button"
-            aria-pressed={active === "consultancy"}
-            aria-controls="consultancy-tool"
-            onClick={() => setActive("consultancy")}
-            className={active === "consultancy" ? "active" : ""}
-          >
-            01 <span>Strengthen my service</span>
-          </button>
-          <button
-            type="button"
-            aria-pressed={active === "training"}
-            aria-controls="training-tool"
-            onClick={() => setActive("training")}
-            className={active === "training" ? "active" : ""}
-          >
-            02 <span>Develop my team</span>
-          </button>
-        </div>
-        <div className="workbench-content">
-          <div id="consultancy-tool" hidden={active !== "consultancy"}>
-            <ConsultancyFinder />
-          </div>
-          <div id="training-tool" hidden={active !== "training"}>
-            <TrainingPlanner />
-          </div>
-        </div>
+    <div className="workbench">
+      <div className="workbench-tabs" role="group" aria-label="Choose a support tool">
+        <button type="button" aria-expanded={active === "consultancy"} aria-controls="consultancy-tool"
+          onClick={() => setActive(active === "consultancy" ? null : "consultancy")}>
+          Strengthen my service <Plus size={18} aria-hidden="true" />
+        </button>
+        <button type="button" aria-expanded={active === "training"} aria-controls="training-tool"
+          onClick={() => setActive(active === "training" ? null : "training")}>
+          Develop my team <Plus size={18} aria-hidden="true" />
+        </button>
       </div>
-    </section>
+      <div id="consultancy-tool" hidden={active !== "consultancy"}>
+        <ConsultancyFinder />
+      </div>
+      <div id="training-tool" hidden={active !== "training"}>
+        <TrainingPlanner />
+      </div>
+    </div>
   );
 }

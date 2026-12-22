@@ -54,7 +54,7 @@ export const trainingTopics = [
   {
     id: "safeguarding",
     label: "Safeguarding",
-    description: "Recognising concerns. Knowing how to respond.",
+    description: "Recognising safeguarding concerns and knowing how to respond.",
   },
   {
     id: "capacity",

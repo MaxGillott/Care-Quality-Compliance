@@ -11,4 +11,8 @@ Downloaded locally to avoid third-party visitor requests. Photography is illustr
 
 Source licences: https://www.pexels.com/license/ and https://unsplash.com/license . Review asset/model-release suitability with the business before publication, particularly because the site concerns health and social care. Use approved original photography when available. No endorsement by depicted people is implied.
 
-- `quiet-moment-poster.jpg`: still extracted from SHVETS production, Pexels video 8971157. See `../video/ATTRIBUTION.md`.
+- `holding-hands-poster.jpg`: still extracted from SHVETS production, Pexels video 8971157. See `../video/ATTRIBUTION.md`.
+
+## Director portrait
+
+`umar-farooq.png` is the supplied portrait of Umar Farooq, Director and Lead Consultant. The stock photography note above applies only to the illustrative images.

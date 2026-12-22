@@ -6,7 +6,6 @@ export default function DarkGradientHero() {
   return (
     <section className="dark-hero-demo">
       <div className="container">
-        <p className="eyebrow">Care Quality Compliance</p>
         <h1>Where professional expertise meets compassionate care.</h1>
         <p>
           Independent professional support for care providers, families and

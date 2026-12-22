@@ -1,29 +1,12 @@
-import "../../service-pages.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 
 import { services } from "@/lib/services";
 import { pageMetadata, siteUrl, structuredData } from "@/lib/site";
-import { Button } from "@/components/ui/button";
 import { Faq } from "@/components/faq";
 import { CtaSection } from "@/components/cta-section";
-import {
-  ConsultancyPage,
-  QualityPage,
-  ProcurementPage,
-  TrainingPage,
-  AssessmentsPage,
-  FamilyPage,
-} from "@/components/service-pages";
-const practicePages = {
-  "care-provider-consultancy": ConsultancyPage,
-  "quality-and-compliance": QualityPage,
-  "procurement-and-contracts": ProcurementPage,
-  "training-and-development": TrainingPage,
-  "independent-assessments": AssessmentsPage,
-  "family-support": FamilyPage,
-};
+import { PracticePage } from "@/components/service-pages";
 export const dynamicParams = false;
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -51,7 +34,6 @@ export default async function ServicePage({
   const { slug } = await params;
   const s = services.find((s) => s.slug === slug);
   if (!s) notFound();
-  const PracticePage = practicePages[slug as keyof typeof practicePages];
   const nonce = (await headers()).get("x-nonce") || undefined;
   const schema = {
     "@context": "https://schema.org",
@@ -70,32 +52,16 @@ export default async function ServicePage({
   return (
     <>
       <PracticePage service={s} />
-      <section className="section">
-        <div className="container faq-section-grid">
+      {s.faqs.length > 0 && (
+        <section className="container section split">
           <div>
-            <span className="eyebrow">A LITTLE MORE CLARITY</span>
-            <h2>
-              Your questions,
-              <br />
-              answered.
-            </h2>
-            <Link href={`/contact?service=${s.slug}`} className="text-link">
-              Ask us something else
-            </Link>
+            <h2>Frequently asked questions</h2>
+            <Link href="/services" className="text-link">Explore all services</Link>
           </div>
           <Faq items={s.faqs} />
-        </div>
-      </section>
-      <div className="service-related">
-        <div className="container related-inner">
-          <span>Care is connected. So is our support.</span>
-          <p>Discover the other ways we can help.</p>
-          <Button asChild variant="outline" size="small">
-            <Link href="/services">Explore all services</Link>
-          </Button>
-        </div>
-      </div>
-      <CtaSection />
+        </section>
+      )}
+      <CtaSection service={s.slug} />
       <script
         nonce={nonce}
         type="application/ld+json"

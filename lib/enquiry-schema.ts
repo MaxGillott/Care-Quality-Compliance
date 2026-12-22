@@ -16,6 +16,8 @@ export const interests = [
   "Training",
   "Independent assessment",
   "Family support",
+  "Mental capacity assessment",
+  "Lasting Power of Attorney",
   "Other",
 ] as const;
 export const enquirySchema = z.object({
@@ -62,4 +64,6 @@ export const serviceInterests: Record<string, (typeof interests)[number]> = {
   "training-and-development": "Training",
   "independent-assessments": "Independent assessment",
   "family-support": "Family support",
+  "mental-capacity-assessments": "Mental capacity assessment",
+  "lasting-power-of-attorney": "Lasting Power of Attorney",
 };

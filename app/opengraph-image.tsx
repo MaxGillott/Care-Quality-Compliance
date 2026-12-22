@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 export const alt =
-  "Care Quality Compliance. Professional expertise. Compassionate care.";
+  "Care Quality Compliance | Independent health and social care consultancy";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 const displayFont = await readFile(
@@ -19,7 +19,7 @@ export default function Image() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "60px 70px",
-        color: "#e8e3ef",
+        color: "#ffffff",
       }}
     >
       <div
@@ -37,8 +37,8 @@ export default function Image() {
           letterSpacing: "-1px",
         }}
       >
-        <span>Professional expertise.</span>
-        <span>Compassionate care.</span>
+        <span>Independent health and</span>
+        <span>social care consultancy</span>
       </div>
       <div
         style={{
@@ -47,11 +47,10 @@ export default function Image() {
           borderTop: "1px solid #7d7887",
           paddingTop: 25,
           fontSize: 19,
-          color: "#c9bce0",
+          color: "#ffffff",
         }}
       >
-        <span>Independent health & social care consultancy</span>
-        <span>People. Quality. Opportunity.</span>
+        <span>Supporting providers and families across England</span>
       </div>
     </div>,
     {

@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return pages.map((path) => ({
     url: `${siteUrl}${path}`,
-    lastModified: new Date("2026-10-03"),
+    lastModified: new Date("2026-12-22"),
     changeFrequency: path.startsWith("/services") ? "monthly" : "yearly",
     priority:
       path === ""

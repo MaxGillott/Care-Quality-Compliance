@@ -29,18 +29,8 @@ async function test(name, fn) {
     console.log("FAIL " + name + ": " + e.message);
   }
 }
-async function stage(progress) {
-  await page.locator(".care-journey").evaluate(
-    (e, p) =>
-      window.scrollTo({
-        top:
-          e.getBoundingClientRect().top +
-          scrollY +
-          (e.offsetHeight - innerHeight) * p,
-        behavior: "instant",
-      }),
-    progress,
-  );
+async function scrollPastFilm() {
+  await page.locator("#services").evaluate(el => el.scrollIntoView({ behavior: "instant" }));
 }
 try {
   await test("The film plays locally, pauses offscreen and preserves manual pause", async () => {
@@ -49,7 +39,7 @@ try {
       page.getByRole("button", { name: "Pause film" }),
     ).toBeVisible();
     assert.equal(await page.locator("video").evaluate((e) => e.muted), true);
-    await stage(0.1);
+    await scrollPastFilm();
     await expect
       .poll(() => page.locator("video").evaluate((e) => e.paused))
       .toBe(true);
@@ -58,50 +48,18 @@ try {
       page.getByRole("button", { name: "Pause film" }),
     ).toBeVisible();
     await page.getByRole("button", { name: "Pause film" }).click();
-    await stage(0.1);
+    await scrollPastFilm();
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await expect(page.getByRole("button", { name: "Play film" })).toBeVisible();
   });
-  await test("Scroll scrubs the route continuously and reverses the care stages", async () => {
-    await expect(page.locator(".care-journey")).toHaveAttribute(
-      "data-scrub",
-      "true",
-    );
-    await stage(0.15);
-    await expect(page.locator("#journey-stage-0")).toBeVisible();
-    await expect
-      .poll(() =>
-        page
-          .locator(".route-draw")
-          .evaluate((e) => parseFloat(getComputedStyle(e).strokeDashoffset)),
-      )
-      .toBeGreaterThan(0.7);
-    await expect
-      .poll(() =>
-        page
-          .locator(".route-draw")
-          .evaluate((e) => parseFloat(getComputedStyle(e).strokeDashoffset)),
-      )
-      .toBeLessThan(0.99);
-    for (const [p, i] of [
-      [0.4, 1],
-      [0.65, 2],
-      [0.9, 3],
-      [0.15, 0],
-    ]) {
-      await stage(p);
-      await expect(page.locator(`#journey-stage-${i}`)).toBeVisible();
-      assert.equal(
-        await page.locator(".journey-story article:visible").count(),
-        1,
-      );
-    }
-    await page.getByRole("button", { name: "03 Plan", exact: true }).click();
-    await expect(page.locator("#journey-stage-2")).toBeVisible();
-    await page.locator(".journey-skip").click();
-    await expect(page.locator("#find-support h2")).toBeInViewport();
+  await test("The homepage service link reaches a static, visible list", async () => {
+    await page.locator(".film-link").click();
+    await expect(page.locator("#services h2")).toBeInViewport();
+    await expect(page.locator(".service-directory a")).toHaveCount(8);
+    await expect(page.locator(".care-journey, .section-rule, .cinema-footnote")).toHaveCount(0);
   });
   await test("Consultancy choices reach an editable enquiry draft", async () => {
+    await page.getByRole("button", {name: "Strengthen my service"}).click();
     await page
       .getByRole("button", { name: "I want to improve everyday quality" })
       .click();
@@ -167,24 +125,17 @@ try {
   await test("Mobile tools work without a pinned scroll section or horizontal overflow", async () => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto(base, { waitUntil: "networkidle" });
-    assert.equal(
-      await page.locator(".journey-story article:visible").count(),
-      4,
-    );
-    assert.equal(
-      await page.locator(".care-journey").getAttribute("data-scrub"),
-      null,
-    );
-    await page.getByRole("button", { name: "02 Develop my team" }).click();
+    await expect(page.locator(".care-journey, [data-scrub]")).toHaveCount(0);
+    await page.getByRole("button", { name: "Develop my team" }).click();
     await page
       .getByRole("group", { name: "Training priorities" })
       .getByRole("button", { name: "Safeguarding", exact: true })
       .click();
     await expect(page.locator(".selected-topics li")).toHaveCount(1);
     await page
-      .getByRole("button", { name: "01 Strengthen my service" })
+      .getByRole("button", { name: "Strengthen my service" })
       .click();
-    await page.getByRole("button", { name: "02 Develop my team" }).click();
+    await page.getByRole("button", { name: "Develop my team" }).click();
     await expect(page.locator(".selected-topics li")).toHaveCount(1);
     await page
       .getByRole("button", { name: "Clear selection", exact: true })
@@ -209,11 +160,8 @@ try {
     await p.goto(base, { waitUntil: "networkidle" });
     assert.equal(await p.locator("video").getAttribute("src"), null);
     assert.equal(mediaRequests.length, 0);
-    assert.equal(await p.locator(".journey-story article:visible").count(), 4);
-    assert.equal(
-      await p.locator(".care-journey").getAttribute("data-scrub"),
-      null,
-    );
+    await expect(p.locator(".service-directory a:visible")).toHaveCount(8);
+
     await reduced.close();
     const saving = await browser.newContext({
       viewport: { width: 390, height: 844 },
@@ -248,7 +196,7 @@ try {
     const nojs = await browser.newContext({ javaScriptEnabled: false });
     const p = await nojs.newPage();
     await p.goto(base);
-    assert.equal(await p.locator(".journey-story article:visible").count(), 4);
+    await expect(p.locator(".service-directory a:visible")).toHaveCount(8);
     await expect(
       p.getByRole("link", { name: "Let’s talk about your service" }),
     ).toBeVisible();
@@ -259,7 +207,7 @@ try {
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 1000 });
       await page.goto(base, { waitUntil: "networkidle" });
-      await page.getByRole("button", { name: "02 Develop my team" }).click();
+      await page.getByRole("button", { name: "Develop my team" }).click();
       await page
         .getByRole("group", { name: "Training priorities" })
         .getByRole("button", { name: "Mental Capacity Act", exact: true })
